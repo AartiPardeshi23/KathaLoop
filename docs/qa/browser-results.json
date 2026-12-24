@@ -1,0 +1,29 @@
+{
+  "mode": "offline-http-bridge",
+  "passed": 22,
+  "assertions": [
+    "Home renders eight original catalogue cards",
+    "Home has no horizontal page overflow at 390px",
+    "Home has no horizontal page overflow at 320px",
+    "Viewer demo sign-in succeeds",
+    "Saved story appears in account watchlist",
+    "Search returns the matching story",
+    "Search empty state works",
+    "Story page lists six ordered episodes",
+    "Bundled MP4 decodes with actual audio/video metadata",
+    "Caption selector enables the separate text track",
+    "Playback speed control works",
+    "Player fits the mobile viewport",
+    "Continue watching appears after saved playback",
+    "Episode resumes near its saved position",
+    "Locked episode does not create a video element",
+    "Explicit no-payment demo pass unlocks playback",
+    "Administrator content library renders",
+    "Story Lab renders six explicitly labelled offline beats",
+    "Story Lab has no horizontal overflow on mobile",
+    "Saved outline appears in saved projects",
+    "Create/upload/rights review/publish UI flow succeeds",
+    "No uncaught JavaScript errors in the exercised flows"
+  ],
+  "javascript_errors": []
+}

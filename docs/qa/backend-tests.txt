@@ -1,0 +1,35 @@
+test_01_health_and_catalogue (test_backend.BackendTests.test_01_health_and_catalogue) ... ok
+test_02_registration_does_not_allow_role_escalation (test_backend.BackendTests.test_02_registration_does_not_allow_role_escalation) ... ok
+test_03_login_and_cookie_flags (test_backend.BackendTests.test_03_login_and_cookie_flags) ... ok
+test_04_invalid_login (test_backend.BackendTests.test_04_invalid_login) ... ok
+test_05_csrf_required (test_backend.BackendTests.test_05_csrf_required) ... ok
+test_06_cross_origin_write_rejected (test_backend.BackendTests.test_06_cross_origin_write_rejected) ... ok
+test_07_watchlist_persists_and_is_account_scoped (test_backend.BackendTests.test_07_watchlist_persists_and_is_account_scoped) ... ok
+test_08_direct_media_requires_authorization (test_backend.BackendTests.test_08_direct_media_requires_authorization) ... ok
+test_09_free_playback_range_and_head (test_backend.BackendTests.test_09_free_playback_range_and_head) ... ok
+test_10_suffix_range (test_backend.BackendTests.test_10_suffix_range) ... ok
+test_11_invalid_ranges (test_backend.BackendTests.test_11_invalid_ranges) ... ok
+test_12_tampered_token (test_backend.BackendTests.test_12_tampered_token) ... ok
+test_13_token_is_session_bound (test_backend.BackendTests.test_13_token_is_session_bound) ... ok
+test_14_premium_denied_without_pass (test_backend.BackendTests.test_14_premium_denied_without_pass) ... ok
+test_15_demo_unlock_idempotent_and_revoke (test_backend.BackendTests.test_15_demo_unlock_idempotent_and_revoke) ... ok
+test_16_progress_stale_update_ignored (test_backend.BackendTests.test_16_progress_stale_update_ignored) ... ok
+test_17_progress_requires_access_and_finite_numbers (test_backend.BackendTests.test_17_progress_requires_access_and_finite_numbers) ... ok
+test_18_captions_are_available_and_protected (test_backend.BackendTests.test_18_captions_are_available_and_protected) ... ok
+test_19_admin_role_required (test_backend.BackendTests.test_19_admin_role_required) ... ok
+test_20_draft_and_publish_constraints (test_backend.BackendTests.test_20_draft_and_publish_constraints) ... ok
+test_21_upload_publish_and_replacement_invalidation (test_backend.BackendTests.test_21_upload_publish_and_replacement_invalidation) ... ok
+test_22_invalid_upload_and_vtt (test_backend.BackendTests.test_22_invalid_upload_and_vtt) ... ok
+test_23_offline_studio_is_honest (test_backend.BackendTests.test_23_offline_studio_is_honest) ... ok
+test_24_live_mode_requires_configuration (test_backend.BackendTests.test_24_live_mode_requires_configuration) ... ok
+test_25_account_deletion_and_session_revocation (test_backend.BackendTests.test_25_account_deletion_and_session_revocation) ... ok
+test_26_private_files_not_static (test_backend.BackendTests.test_26_private_files_not_static) ... ok
+test_27_unrecognized_host_rejected (test_backend.BackendTests.test_27_unrecognized_host_rejected) ... ok
+test_28_logout_invalidates_media_session (test_backend.BackendTests.test_28_logout_invalidates_media_session) ... ok
+test_29_coming_soon_cannot_unlock (test_backend.BackendTests.test_29_coming_soon_cannot_unlock) ... ok
+test_30_passwords_are_hashed (test_backend.BackendTests.test_30_passwords_are_hashed) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 2.215s
+
+OK

@@ -1,0 +1,24 @@
+PASS: Home renders eight original catalogue cards
+PASS: Home has no horizontal page overflow at 390px
+PASS: Home has no horizontal page overflow at 320px
+PASS: Viewer demo sign-in succeeds
+PASS: Saved story appears in account watchlist
+PASS: Search returns the matching story
+PASS: Search empty state works
+PASS: Story page lists six ordered episodes
+PASS: Bundled MP4 decodes with actual audio/video metadata
+PASS: Caption selector enables the separate text track
+PASS: Playback speed control works
+PASS: Player fits the mobile viewport
+PASS: Continue watching appears after saved playback
+PASS: Episode resumes near its saved position
+PASS: Locked episode does not create a video element
+PASS: Explicit no-payment demo pass unlocks playback
+PASS: Administrator content library renders
+PASS: Story Lab renders six explicitly labelled offline beats
+PASS: Story Lab has no horizontal overflow on mobile
+PASS: Saved outline appears in saved projects
+PASS: Create/upload/rights review/publish UI flow succeeds
+PASS: No uncaught JavaScript errors in the exercised flows
+
+22 browser assertions passed. Mode: offline HTTP bridge (not native-network E2E)
