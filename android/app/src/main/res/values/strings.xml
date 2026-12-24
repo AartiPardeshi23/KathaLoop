@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">KathaLoop</string>
+    <string name="title_activity_main">KathaLoop</string>
+    <string name="package_name">com.kathaloop.app</string>
+    <string name="custom_url_scheme">com.kathaloop.app</string>
+</resources>
