@@ -18,7 +18,7 @@ def main():
     if sys.version_info<(3,10):raise SystemExit('Python 3.10 or newer is required.')
     load_config()
     parser=argparse.ArgumentParser(description='KathaLoop local demonstration server (not production).')
-    parser.add_argument('--host',default='127.0.0.1');parser.add_argument('--port',type=int,default=8000)
+    parser.add_argument('--host',default=os.environ.get('HOST','127.0.0.1'));parser.add_argument('--port',type=int,default=int(os.environ.get('PORT',8000)))
     parser.add_argument('--open',action='store_true',help='Open the browser after startup')
     parser.add_argument('--db',type=Path,default=ROOT/'data/kathaloop.sqlite3')
     args=parser.parse_args()

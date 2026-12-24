@@ -54,7 +54,12 @@ export function emptyState(title, description, action='') {
   return `<div class="empty-state"><div class="empty-icon">${icon('film')}</div><h2>${escapeHTML(title)}</h2><p>${escapeHTML(description)}</p>${action}</div>`;
 }
 export function skeleton() { return `<div class="page shell"><div class="skeleton-heading shimmer"></div><div class="poster-grid">${Array.from({length:4},()=>'<div class="skeleton-card shimmer"></div>').join('')}</div></div>`; }
-export function failure(error) { return `<div class="page shell">${emptyState('Something interrupted the story.',error.message,`<button class="button primary" data-action="retry">${icon('refresh')}Try again</button>`)}</div>`; }
+export function failure(error) {
+  const isCap = typeof window !== 'undefined' && window.Capacitor?.isNativePlatform?.();
+  const currentApi = (typeof localStorage !== 'undefined' && localStorage.getItem('kathaloop_api_base')) || (isCap ? 'http://10.0.2.2:8000' : '');
+  const serverBox = isCap ? `<div class="form" style="max-width:360px;margin:20px auto 0;text-align:left"><div class="field"><label for="api-base-input">Server URL (for real phone use LAN IP or tunnel URL)</label><input class="input" id="api-base-input" type="url" value="${escapeHTML(currentApi)}" placeholder="http://192.168.1.10:8000"></div><button class="button secondary full" data-action="save-api-base">Save Server URL &amp; Retry</button></div>` : '';
+  return `<div class="page shell">${emptyState('Something interrupted the story.',error.message,`<button class="button primary" data-action="retry">${icon('refresh')}Try again</button>${serverBox}`)}</div>`;
+}
 export function downloadJSON(document,name='story-outline.json') {
   const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([JSON.stringify(document,null,2)],{type:'application/json'}));
   link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);

@@ -1,9 +1,0 @@
-{
-	"appId": "com.kathaloop.app",
-	"appName": "KathaLoop",
-	"webDir": "frontend",
-	"server": {
-		"androidScheme": "http",
-		"cleartext": true
-	}
-}

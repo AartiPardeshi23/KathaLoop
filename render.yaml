@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: kathaloop
+    runtime: python
+    buildCommand: "echo 'Using Python stdlib'"
+    startCommand: "python run.py --host 0.0.0.0"
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.10.12"

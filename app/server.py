@@ -323,6 +323,13 @@ class Handler(BaseHTTPRequestHandler):
             self.read_json();self.db.execute('DELETE FROM sessions WHERE token_hash=?',(self._session['token_hash'],));self.new_session(None)
             return self.json_response({'user':None,'csrf':self._session['csrf']})
         if r=='/api/catalog' and m=='GET':return self.json_response({'series':self.catalogue()})
+        if r=='/api/recommendations' and m=='GET':
+            u=self.current_user();cat=self.catalogue()
+            if not u:return self.json_response({'series':cat[:5]})
+            lib=self.db.user_library(u['id']);liked_ids=set(lib['watchlist'])|{p['series_id'] for p in lib['progress']}
+            fav_genres={s['genre'] for s in cat if s['id'] in liked_ids}
+            scored=sorted(cat,key=lambda s:(s['id'] not in liked_ids,s['genre'] in fav_genres,s['status']=='published'),reverse=True)
+            return self.json_response({'series':scored[:5]})
         match=re.fullmatch(r'/api/series/([\w-]+)',r)
         if match and m=='GET':return self.json_response(self.detail(match[1]))
         match=re.fullmatch(r'/api/episodes/([\w-]+)',r)

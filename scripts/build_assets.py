@@ -140,8 +140,10 @@ def build_episode(ep):
         tmp=Path(tmp);pieces=[];cues=[];at=0
         for i,(speaker,text) in enumerate(ep['scenes']):
             wav=tmp/f'{i}.wav'
-            voice='en+f3' if speaker in ('AANYA','MEERA','RHEA','TARA') else 'en+m3'
-            subprocess.run(['espeak','-v',voice,'-s','145','-p','43','-w',str(wav),text],check=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+            voice='en-IN-NeerjaNeural' if speaker in ('AANYA','MEERA','RHEA','TARA') else 'en-IN-PrabhatNeural'
+            mp3=tmp/f's{index}.mp3'
+            subprocess.run([sys.executable,'-m','edge_tts','--voice',voice,'--text',text,'--write-media',str(mp3)],check=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+            subprocess.run(['ffmpeg','-loglevel','error','-y','-i',str(mp3),str(wav)],check=True)
             with wave.open(str(wav),'rb') as f: audio_seconds=f.getnframes()/f.getframerate()
             duration=math.ceil(max(5.7,audio_seconds+.8)*24)/24
             im=bg.copy();d=ImageDraw.Draw(im,'RGBA')
@@ -173,7 +175,7 @@ def build_episode(ep):
 if __name__=='__main__':
     make_posters()
     if '--posters-only' not in sys.argv:
-        for tool in ('ffmpeg','ffprobe','espeak'):
+        for tool in ('ffmpeg','ffprobe'):
             if not shutil.which(tool):raise SystemExit(f'Missing optional build tool: {tool}')
         (MEDIA/'captions').mkdir(parents=True,exist_ok=True)
         with concurrent.futures.ThreadPoolExecutor(max_workers=3) as ex:
