@@ -1,0 +1,5 @@
+# No third-party Python dependencies are needed to run the application.
+# Python 3.10+ standard library only.
+# Optional browser QA: see tests/ui_smoke.py and docs/TEST_REPORT.md.
+# Optional asset regeneration: scripts/build_assets.py needs Pillow, FFmpeg,
+# FFprobe and eSpeak; none is required for normal playback.

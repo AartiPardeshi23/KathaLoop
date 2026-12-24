@@ -1,0 +1,40 @@
+KATHALOOP - YOUR MICRODRAMA APP DEMO
+==================================
+
+1. Extract the ZIP completely. Do not run files inside the compressed ZIP.
+2. On Windows, double-click START_DEMO.bat.
+3. A browser should open at http://localhost:8000.
+4. Keep the terminal window open while presenting.
+
+Requires Python 3.10 or newer. There is no npm install, pip install or API key
+required for the core demo. Videos, posters and captions are included.
+
+Manual Windows command from the extracted KathaLoop_Demo folder:
+    py -3 run.py --open
+
+macOS/Linux:
+    python3 run.py --open
+
+DEMO LOGINS
+Viewer: viewer@kathaloop.local    Password: Demo@12345
+Studio: studio@kathaloop.local    Password: Studio@12345
+The Sign in dialog also has one-click Viewer demo and Studio demo buttons.
+
+PRESENT THIS FLOW
+Home -> Discover/search -> Sign in as Viewer -> My List -> Episode 1 ->
+Pause/resume -> Captions -> Episode 3 locked -> Grant demo access ->
+Sign out -> Studio demo -> Content library -> Story Lab -> Save an outline.
+
+HONEST DEMO LIMITS
+- This is a local web application, not a production Netflix/ReelShort clone.
+- Included videos are animated storyboard samples with synthetic narration,
+  not live-action or AI-generated actors.
+- Demo passes do not collect payment.
+- Offline Story Lab is a writing template, not a live AI model.
+- Optional live AI code requires your own key/model and was not live-tested.
+- Do not expose the included demo accounts on the public internet.
+
+If port 8000 is busy:
+    py -3 run.py --port 8080 --open
+
+More details: README.md and docs/DEMO_SCRIPT.md
