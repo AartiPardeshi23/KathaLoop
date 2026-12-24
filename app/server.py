@@ -113,56 +113,55 @@ class Handler(BaseHTTPRequestHandler):
         finally:
             if self.db:self.db.close()
   
-def check_host(self):
-    host = self.headers.get('Host', '').strip()
+    def check_host(self):
+        host = self.headers.get('Host', '').strip()
 
-    try:
-        parsed_host = urlsplit('//' + host)
-        hostname = (parsed_host.hostname or '').lower()
-        port = parsed_host.port
-    except ValueError:
-        hostname = ''
-        port = None
-
-    # Explicitly trusted public domains configured by deployment.
-    configured_hosts = {
-        item.strip().lower()
-        for item in os.getenv('KATHALOOP_ALLOWED_HOSTS', '').split(',')
-        if item.strip()
-    }
-
-    if hostname in configured_hosts:
-        return
-
-    expected_port = self.server.server_port
-
-    local_hosts = {
-        'localhost',
-        '127.0.0.1',
-        '::1'
-    }
-
-    if hostname in local_hosts and (
-        port is None or port == expected_port
-    ):
-        return
-
-    # Preserve local LAN testing.
-    if self.server.bind_host == '0.0.0.0':
         try:
-            if (
-                port == expected_port
-                and ipaddress.ip_address(hostname).is_private
-            ):
-                return
+            parsed_host = urlsplit('//' + host)
+            hostname = (parsed_host.hostname or '').lower()
+            port = parsed_host.port
         except ValueError:
-            pass
+            hostname = ''
+            port = None
 
-    raise APIError(
-        400,
-        'Unrecognized Host header. Check KATHALOOP_ALLOWED_HOSTS.'
-    )
-
+        # Explicitly trusted public domains configured by deployment.
+        configured_hosts = {
+            item.strip().lower()
+            for item in os.getenv('KATHALOOP_ALLOWED_HOSTS', '').split(',')
+            if item.strip()
+        }
+    
+        if hostname in configured_hosts:
+            return
+    
+        expected_port = self.server.server_port
+    
+        local_hosts = {
+            'localhost',
+            '127.0.0.1',
+            '::1'
+        }
+    
+        if hostname in local_hosts and (
+            port is None or port == expected_port
+        ):
+            return
+    
+        # Preserve local LAN testing.
+        if self.server.bind_host == '0.0.0.0':
+            try:
+                if (
+                    port == expected_port
+                    and ipaddress.ip_address(hostname).is_private
+                ):
+                    return
+            except ValueError:
+                pass
+    
+        raise APIError(
+            400,
+            'Unrecognized Host header. Check KATHALOOP_ALLOWED_HOSTS.'
+        )
 
     def check_csrf(self):
         origin=self.headers.get('Origin')
