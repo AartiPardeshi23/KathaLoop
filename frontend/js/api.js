@@ -1,10 +1,35 @@
 /** Same-origin or configured-origin API client. Authentication remains in an HttpOnly cookie. */
+
 export function getApiBase() {
-  const custom = (typeof window !== 'undefined' && (window.KATHALOOP_API_BASE || localStorage.getItem('kathaloop_api_base'))) || '';
-  if (custom) return custom.replace(/\/+$/, '');
-  if (typeof window !== 'undefined' && window.Capacitor?.isNativePlatform?.()) return 'http://10.0.2.2:8000';
+  const isNative =
+    typeof window !== 'undefined' &&
+    window.Capacitor?.isNativePlatform?.();
+
+  const custom =
+    typeof window !== 'undefined'
+      ? (
+          window.KATHALOOP_API_BASE ||
+          localStorage.getItem('kathaloop_api_base') ||
+          ''
+        )
+      : '';
+
+  // Ignore the old emulator URL on Android.
+  if (
+    custom &&
+    !(isNative && custom.includes('10.0.2.2'))
+  ) {
+    return custom.replace(/\/+$/, '');
+  }
+
+  // Production Android backend.
+  if (isNative) {
+    return 'https://kathaloop.onrender.com';
+  }
+
   return '';
 }
+
 export function setApiBase(url) {
   if (typeof localStorage !== 'undefined') localStorage.setItem('kathaloop_api_base', (url || '').trim().replace(/\/+$/, ''));
 }
