@@ -112,18 +112,57 @@ class Handler(BaseHTTPRequestHandler):
             self.json_response({'error':'The local server encountered an error. Check its terminal for details.'},500)
         finally:
             if self.db:self.db.close()
+  
+def check_host(self):
+    host = self.headers.get('Host', '').strip()
 
-    def check_host(self):
-        host=self.headers.get('Host','')
-        expected_port=self.server.server_port
-        allowed={f'localhost:{expected_port}',f'127.0.0.1:{expected_port}',f'[::1]:{expected_port}'}
-        if host in allowed:return
-        if self.server.bind_host=='0.0.0.0':
-            try:
-                addr,port=host.rsplit(':',1)
-                if int(port)==expected_port and ipaddress.ip_address(addr).is_private:return
-            except (ValueError,TypeError):pass
-        raise APIError(400,'Unrecognized Host header. Use the local address printed in the terminal.')
+    try:
+        parsed_host = urlsplit('//' + host)
+        hostname = (parsed_host.hostname or '').lower()
+        port = parsed_host.port
+    except ValueError:
+        hostname = ''
+        port = None
+
+    # Explicitly trusted public domains configured by deployment.
+    configured_hosts = {
+        item.strip().lower()
+        for item in os.getenv('KATHALOOP_ALLOWED_HOSTS', '').split(',')
+        if item.strip()
+    }
+
+    if hostname in configured_hosts:
+        return
+
+    expected_port = self.server.server_port
+
+    local_hosts = {
+        'localhost',
+        '127.0.0.1',
+        '::1'
+    }
+
+    if hostname in local_hosts and (
+        port is None or port == expected_port
+    ):
+        return
+
+    # Preserve local LAN testing.
+    if self.server.bind_host == '0.0.0.0':
+        try:
+            if (
+                port == expected_port
+                and ipaddress.ip_address(hostname).is_private
+            ):
+                return
+        except ValueError:
+            pass
+
+    raise APIError(
+        400,
+        'Unrecognized Host header. Check KATHALOOP_ALLOWED_HOSTS.'
+    )
+
 
     def check_csrf(self):
         origin=self.headers.get('Origin')
